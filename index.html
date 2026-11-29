@@ -172,11 +172,23 @@
               <option value="__studio__">Студийный пресс-вол</option>
             </select>
           </label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
-            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="st_bg_enabled" style="width:auto"> Фон вкл. сразу</label>
-            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="st_betboom_footer" style="width:auto"> Рамка BetBoom</label>
-            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="st_show_gear" style="width:auto"> Кнопка ⚙</label>
-            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="st_kiosk_mode" style="width:auto"> Режим киоска</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <span style="font-size:12px;font-weight:600">Фон вкл. сразу</span>
+              <label class="sw"><input type="checkbox" id="st_bg_enabled"><span class="sl"></span></label>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <span style="font-size:12px;font-weight:600">Рамка BetBoom</span>
+              <label class="sw"><input type="checkbox" id="st_betboom_footer"><span class="sl"></span></label>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <span style="font-size:12px;font-weight:600">Кнопка ⚙</span>
+              <label class="sw"><input type="checkbox" id="st_show_gear"><span class="sl"></span></label>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <span style="font-size:12px;font-weight:600">Режим киоска</span>
+              <label class="sw"><input type="checkbox" id="st_kiosk_mode"><span class="sl"></span></label>
+            </div>
           </div>
         </div>
       </div>
