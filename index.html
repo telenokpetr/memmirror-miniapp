@@ -3,43 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BetBoom MEM MIRROR · Admin</title>
+<title>BetBoom MEM MIRROR · Панель управления</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root{--bg:#0b0d11;--card:rgba(23,27,34,.92);--inp:#101318;--line:#2b2f3c;--ink:#f2f2f6;--mut:#9ca3af;--ac:#ffcc00;--ac2:#ff9900;--ok:#22c55e;--bad:#ef4444}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;padding:12px 12px 76px;background:radial-gradient(circle at 50% 0%,rgba(255,204,0,.12),transparent 55%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;overflow-x:hidden}
-  .bg-chips{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.16}
+  body{margin:0;padding:14px 14px 76px;background:radial-gradient(circle at 50% 0%,rgba(255,204,0,.12),transparent 55%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;overflow-x:hidden}
+  .bg-chips{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.14}
   .chip{position:absolute;top:-40px;width:26px;height:26px;border-radius:50%;border:3px dashed var(--ac);animation:fall var(--d,14s) linear infinite}
   @keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:0}15%{opacity:.8}85%{opacity:.8}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .wrap{position:relative;z-index:1;max-width:600px;margin:0 auto}
-  .hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--card);border:1px solid rgba(255,204,0,.28);border-radius:16px;margin-bottom:12px;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
-  .hdr b{color:var(--ac);font-size:16px;letter-spacing:.03em}
-  .pill{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;background:rgba(34,197,94,.16);color:var(--ok);border:1px solid rgba(34,197,94,.3)}
+  .wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto}
+  .hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px 18px;background:var(--card);border:1px solid rgba(255,204,0,.28);border-radius:16px;margin-bottom:14px;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
+  .hdr b{color:var(--ac);font-size:17px;letter-spacing:.03em}
+  .pill{padding:5px 12px;border-radius:99px;font-size:11px;font-weight:800;background:rgba(34,197,94,.16);color:var(--ok);border:1px solid rgba(34,197,94,.3)}
   .pill.off{background:rgba(239,68,68,.16);color:var(--bad);border-color:rgba(239,68,68,.3)}
-  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;background:var(--card);padding:5px;border-radius:14px;border:1px solid var(--line)}
-  .tab{border:0;border-radius:10px;padding:10px;font-weight:700;font-size:13px;background:transparent;color:var(--mut);cursor:pointer;transition:.2s}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;background:var(--card);padding:6px;border-radius:14px;border:1px solid var(--line)}
+  .tab{border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;background:transparent;color:var(--mut);cursor:pointer;transition:.2s}
   .tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#14110a;box-shadow:0 4px 14px rgba(255,204,0,.28)}
   .page{display:none;animation:fadeUp .25s ease}
   .page.on{display:block}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;backdrop-filter:blur(10px)}
-  .lbl{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
-  .val{font-size:18px;font-weight:800}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+  .mgrid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:768px){
+    body{padding:24px 24px 60px}
+    .grid{grid-template-columns:repeat(4,1fr);gap:14px}
+    .mgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+  }
+  @media(min-width:1080px){
+    .mgrid{grid-template-columns:repeat(3,1fr)}
+  }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;backdrop-filter:blur(10px)}
+  .lbl{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+  .val{font-size:20px;font-weight:800}
   .tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .tier{background:#222732;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700}
+  .tier{background:#222732;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700}
   .tier span{color:var(--ac)}
-  pre{margin:6px 0 0;background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11px;line-height:1.4;color:#d1d5db;max-height:190px;overflow:auto;white-space:pre-wrap;word-break:break-word}
-  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-  button{border:1px solid var(--line);border-radius:12px;padding:11px 10px;font-weight:700;font-size:13px;cursor:pointer;background:#222732;color:var(--ink);transition:transform .1s,opacity .15s}
-  button:active{transform:scale(.97)}
-  button.prim{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#14110a;border-color:var(--ac);box-shadow:0 6px 18px rgba(255,204,0,.22)}
-  button.full{grid-column:span 2}
+  pre{margin:6px 0 0;background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;line-height:1.45;color:#d1d5db;max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  @media(min-width:768px){.actions{grid-template-columns:repeat(4,1fr)}}
+  button,a.btn{border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-weight:700;font-size:13px;cursor:pointer;background:#222732;color:var(--ink);transition:transform .1s,opacity .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+  button:active,a.btn:active{transform:scale(.97)}
+  button.prim,a.btn.prim{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#14110a;border-color:var(--ac);box-shadow:0 6px 18px rgba(255,204,0,.22)}
   button.del{background:rgba(239,68,68,.14);color:#fca5a5;border-color:rgba(239,68,68,.3);padding:7px 10px;font-size:12px}
   input,select{width:100%;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;outline:none}
   input:focus,select:focus{border-color:var(--ac)}
-  .mitem{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;animation:fadeUp .2s ease}
+  .mitem{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;animation:fadeUp .2s ease}
   .mitem.off{opacity:.55}
   .mtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .mbot{display:flex;align-items:center;gap:8px}
@@ -49,7 +58,7 @@
   .sl::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
   .sw input:checked+.sl{background:var(--ac)}
   .sw input:checked+.sl::after{transform:translateX(18px);background:#14110a}
-  .addbox{background:var(--card);border:1px solid rgba(255,204,0,.45);border-radius:14px;padding:12px;margin-bottom:12px;display:none;flex-direction:column;gap:8px;animation:fadeUp .2s ease}
+  .addbox{background:var(--card);border:1px solid rgba(255,204,0,.45);border-radius:14px;padding:14px;margin-bottom:14px;display:none;flex-direction:column;gap:10px;animation:fadeUp .2s ease}
   .addbox.on{display:flex}
 </style>
 </head>
@@ -57,13 +66,17 @@
 <div class="bg-chips" id="bgchips"></div>
 <div class="wrap">
   <div class="hdr">
-    <div><b>🎰 BetBoom MEM MIRROR</b><div style="font-size:11px;color:var(--mut)" id="addr">BetBoom Club</div></div>
+    <div>
+      <b>🎰 BetBoom MEM MIRROR</b>
+      <div style="font-size:12px;color:var(--mut)"><span id="addr">BetBoom Club</span> · <span id="mode">Режим панели</span></div>
+    </div>
     <div class="pill" id="online">ONLINE</div>
   </div>
 
   <div class="tabs">
     <button class="tab on" onclick="tab(0,this)">📊 Мониторинг</button>
     <button class="tab" onclick="tab(1,this)">🎭 Мемы (<span id="mcnt">0</span>)</button>
+    <button class="tab" onclick="tab(2,this)">🖥 Доступ к ПК</button>
   </div>
 
   <!-- СТРАНИЦА 1: МОНИТОРИНГ И БЭКАП -->
@@ -72,7 +85,7 @@
       <div class="card"><div class="lbl">Фото на диске</div><div class="val" id="photos">—</div></div>
       <div class="card"><div class="lbl">Очередь outbox</div><div class="val" id="queue">—</div></div>
       <div class="card"><div class="lbl">Свободно места</div><div class="val" id="disk">—</div></div>
-      <div class="card"><div class="lbl">Камера / Принтер</div><div class="val" style="font-size:12px" id="hw">—</div></div>
+      <div class="card"><div class="lbl">Камера / Принтер</div><div class="val" style="font-size:13px" id="hw">—</div></div>
     </div>
 
     <div class="card" style="margin-bottom:12px">
@@ -82,57 +95,79 @@
 
     <div class="card">
       <div class="lbl">Последние события и ошибки</div>
-      <pre id="logs">Откройте панель через /admin в боте…</pre>
+      <pre id="logs">Загрузка состояния…</pre>
     </div>
 
     <div class="actions">
-      <button class="prim full" onclick="send({action:'backup'})">💾 Скачать полный БЭКАП проекта (ZIP)</button>
-      <button class="full" onclick="send({action:'diag'})">📦 Скачать диагностику и логи (ZIP)</button>
-      <button onclick="send({action:'status'})">📊 Обновить статус</button>
-      <button onclick="send({action:'logs'})">📜 Свежие логи</button>
+      <button class="prim" onclick="doBackup()">💾 Бэкап проекта (ZIP)</button>
+      <button onclick="doDiag()">📦 Диагностика и логи</button>
+      <button onclick="doRefresh()">📊 Обновить статус</button>
+      <button onclick="doLogs()">📜 Свежие логи</button>
     </div>
   </div>
 
   <!-- СТРАНИЦА 2: УПРАВЛЕНИЕ МЕМАМИ И ФРИБЕТАМИ -->
   <div class="page" id="p1">
-    <div style="display:flex;gap:8px;margin-bottom:10px">
-      <input id="search" placeholder="🔍 Поиск мема…" oninput="renderMemes()">
-      <button class="prim" style="flex:none;padding:0 14px" onclick="document.getElementById('addbox').classList.toggle('on')">➕ Добавить</button>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input id="search" placeholder="🔍 Поиск мема по названию или ID…" oninput="renderMemes()">
+      <button class="prim" style="flex:none;padding:0 16px" onclick="document.getElementById('addbox').classList.toggle('on')">➕ Добавить мем</button>
     </div>
 
     <div class="addbox" id="addbox">
-      <div class="lbl" style="color:var(--ac)">Новый мем (авто-апскейл 1400px + вырезка фона)</div>
-      <input id="new_name" placeholder="Название мема (например: Леонардо Ди Каприо)">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="lbl" style="color:var(--ac)">Новый мем (авто-апскейл 1400px + вырезка фона bg.jpg)</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+        <input id="new_name" placeholder="Название мема">
         <select id="new_fb">
           <option value="100">Фрибет 100 ₽</option><option value="300">Фрибет 300 ₽</option>
           <option value="500">Фрибет 500 ₽</option><option value="1000" selected>Фрибет 1 000 ₽</option>
           <option value="1500">Фрибет 1 500 ₽</option><option value="2000">Фрибет 2 000 ₽</option>
           <option value="3000">Фрибет 3 000 ₽</option><option value="5000">🔥 5 000 ₽ (Супер)</option>
         </select>
-        <input id="new_url" placeholder="URL фото (или оставь пустым)">
+        <input id="new_url" placeholder="URL фото (для Mini App)">
+        <input type="file" id="new_file" accept="image/*" style="padding:7px">
       </div>
       <button class="prim" onclick="addMeme()">🚀 Добавить (апскейл + вырезка фона)</button>
-      <div style="font-size:11px;color:var(--mut)">Если URL не указан — бот попросит отправить фото прямо в чат и сам всё обработает.</div>
+      <div style="font-size:12px;color:var(--mut)">На ПК можно выбрать файл прямо с диска. В Telegram Mini App — укажи URL или нажми Добавить и отправь фото в чат боту.</div>
     </div>
 
-    <div id="mlist"></div>
+    <div class="mgrid" id="mlist"></div>
+  </div>
+
+  <!-- СТРАНИЦА 3: УДАЛЁННЫЙ ДОСТУП К ПК И РЕЗЕРВНЫЙ КАНАЛ -->
+  <div class="page" id="p2">
+    <div class="mgrid">
+      <div class="card">
+        <div class="lbl" style="color:var(--ac)">1. Графический рабочий стол (через браузер)</div>
+        <p style="color:var(--mut);line-height:1.5;margin:6px 0 12px">Если нужно увидеть экран Windows-будки, настроить камеру или перезапустить её — используй <b>RustDesk</b> прямо в браузере (ставится вместе с программой):</p>
+        <a class="btn prim" href="https://web.rustdesk.com" target="_blank" style="width:100%">🖥 Открыть web.rustdesk.com в браузере</a>
+      </div>
+      <div class="card">
+        <div class="lbl" style="color:var(--ac)">2. Резервный HTTP-доступ к будке</div>
+        <p style="color:var(--mut);line-height:1.5;margin:6px 0 10px">Если Telegram не работает, эта же панель и бэкапы доступны напрямую на киоске по адресу <code>http://IP_БУДКИ:8787</code>.</p>
+        <div style="display:flex;gap:8px">
+          <input id="api_host" placeholder="http://127.0.0.1:8787">
+          <button class="prim" style="flex:none" onclick="connectHost()">Подключить</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
 const tg = window.Telegram?.WebApp;
+const inTg = Boolean(tg && tg.initData);
 if (tg) { tg.ready(); tg.expand(); }
 let MEMES = [];
+let API_BASE = localStorage.getItem('mm_api') || (location.protocol.startsWith('http') && !location.host.includes('github.io') ? '' : 'http://127.0.0.1:8787');
+document.getElementById('api_host').value = API_BASE || location.origin;
+document.getElementById('mode').textContent = inTg ? 'Telegram Mini App' : 'Веб-панель ПК';
 
-// Анимация падающих фишек
 (function initBg(){
   const box = document.getElementById('bgchips');
-  for(let i=0;i<8;i++){
+  for(let i=0;i<10;i++){
     const c=document.createElement('div');
-    c.className='chip';
-    c.style.left=(8+i*12)+'%';
-    c.style.setProperty('--d',(10+i*1.7)+'s');
+    c.className='chip'; c.style.left=(6+i*10)+'%';
+    c.style.setProperty('--d',(10+i*1.6)+'s');
     c.style.animationDelay=(-i*2.1)+'s';
     box.appendChild(c);
   }
@@ -144,24 +179,82 @@ function tab(idx, btn){
   document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('on',i===idx));
 }
 
-function send(obj){
-  if(!tg) return alert('Откройте внутри Telegram');
+function sendTg(obj){
+  if(!tg) return false;
   tg.sendData(JSON.stringify(obj));
   tg.close();
+  return true;
 }
 
-function addMeme(){
+async function api(path, body){
+  const r = await fetch((API_BASE || '') + path, body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : undefined);
+  return r.json();
+}
+
+function doBackup(){
+  if(inTg) return sendTg({action:'backup'});
+  window.open((API_BASE || '') + '/api/backup', '_blank');
+}
+function doDiag(){
+  if(inTg) return sendTg({action:'diag'});
+  window.open((API_BASE || '') + '/api/diag', '_blank');
+}
+function doLogs(){
+  if(inTg) return sendTg({action:'logs'});
+  refreshFromHttp();
+}
+function doRefresh(){
+  if(inTg) return sendTg({action:'status'});
+  refreshFromHttp();
+}
+
+function connectHost(){
+  API_BASE = document.getElementById('api_host').value.trim().replace(/\/$/,'');
+  localStorage.setItem('mm_api', API_BASE);
+  refreshFromHttp();
+}
+
+async function addMeme(){
   const name = document.getElementById('new_name').value.trim();
   const freebet = parseInt(document.getElementById('new_fb').value, 10) || 1000;
   const url = document.getElementById('new_url').value.trim();
+  const file = document.getElementById('new_file').files[0];
   if(!name) return alert('Введите название мема');
-  send({action:'add_meme_wait', name, freebet, url});
+  if(inTg) return sendTg({action:'add_meme_wait', name, freebet, url});
+  if(!file) return alert('Выберите файл изображения на ПК');
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const res = await api('/api/meme/add', {name, freebet, image_b64: reader.result});
+    if(!res.ok) return alert(res.error || 'Ошибка');
+    alert(`Мем «${res.name}» добавлен (апскейл + фон bg.jpg готовы)`);
+    document.getElementById('new_name').value = '';
+    document.getElementById('new_file').value = '';
+    refreshFromHttp();
+  };
+  reader.readAsDataURL(file);
+}
+
+async function toggleMeme(id, on){
+  if(inTg) return sendTg({action:'toggle_meme', id, on});
+  await api('/api/meme/toggle', {id, on});
+  refreshFromHttp();
+}
+async function setFreebet(id, freebet){
+  if(inTg) return sendTg({action:'set_freebet', id, freebet});
+  await api('/api/meme/freebet', {id, freebet});
+  alert('Фрибет обновлён');
+  refreshFromHttp();
+}
+async function deleteMeme(id){
+  if(!confirm('Удалить мем?')) return;
+  if(inTg) return sendTg({action:'delete_meme', id});
+  await api('/api/meme/delete', {id});
+  refreshFromHttp();
 }
 
 function renderMemes(){
   const q = (document.getElementById('search').value||'').toLowerCase();
-  const box = document.getElementById('mlist');
-  box.innerHTML = '';
+  const box = document.getElementById('mlist'); box.innerHTML = '';
   const list = MEMES.filter(m => !q || m.n.toLowerCase().includes(q) || m.i.toLowerCase().includes(q));
   if(!list.length){ box.innerHTML='<div class="card" style="color:var(--mut)">Ничего не найдено</div>'; return; }
   list.forEach(m => {
@@ -170,47 +263,60 @@ function renderMemes(){
     el.innerHTML = `
       <div class="mtop">
         <div><b>${m.n}</b><div style="font-size:11px;color:var(--mut)">${m.i}</div></div>
-        <label class="sw"><input type="checkbox" ${m.o?'checked':''} onchange="send({action:'toggle_meme',id:'${m.i}',on:this.checked})"><span class="sl"></span></label>
+        <label class="sw"><input type="checkbox" ${m.o?'checked':''} onchange="toggleMeme('${m.i}',this.checked)"><span class="sl"></span></label>
       </div>
       <div class="mbot">
         <select id="fb_${m.i}" style="flex:1;padding:7px">
           ${[0,100,300,500,1000,1500,2000,3000,5000].map(v=>`<option value="${v}" ${m.f===v?'selected':''}>${v===0?'Случайный фрибет':v+' ₽'}</option>`).join('')}
         </select>
-        <button style="padding:7px 12px" onclick="send({action:'set_freebet',id:'${m.i}',freebet:parseInt(document.getElementById('fb_${m.i}').value,10)})">💾 ₽</button>
-        <button class="del" onclick="if(confirm('Удалить мем?'))send({action:'delete_meme',id:'${m.i}'})">🗑</button>
+        <button style="padding:7px 12px" onclick="setFreebet('${m.i}',parseInt(document.getElementById('fb_${m.i}').value,10))">💾 ₽</button>
+        <button class="del" onclick="deleteMeme('${m.i}')">🗑</button>
       </div>`;
     box.appendChild(el);
   });
 }
 
-function loadState(){
+function applyData(d){
+  document.getElementById('addr').textContent = d.address || 'BetBoom Club';
+  const on = document.getElementById('online');
+  on.textContent = d.online ? 'ONLINE' : 'OFFLINE';
+  on.className = 'pill' + (d.online ? '' : ' off');
+  document.getElementById('photos').textContent = d.photos ?? 0;
+  document.getElementById('queue').textContent = d.queue ?? 0;
+  document.getElementById('disk').textContent = (d.free_gb ?? 0) + ' ГБ';
+  document.getElementById('hw').textContent = `${d.camera||'авто'} · ${d.printer||'по умолч.'}`;
+  const tb = document.getElementById('tiers'); tb.innerHTML='';
+  const pc = d.promocodes || {}; const keys = Object.keys(pc);
+  if(!keys.length) tb.textContent='Пул пуст';
+  keys.forEach(k=>{const s=document.createElement('div');s.className='tier';s.innerHTML=`${k} ₽: <span>${pc[k]}</span>`;tb.appendChild(s);});
+  if(d.logs) document.getElementById('logs').textContent = d.logs;
+  MEMES = d.memes || [];
+  document.getElementById('mcnt').textContent = MEMES.length;
+  renderMemes();
+}
+
+async function refreshFromHttp(){
   try{
-    const raw = new URLSearchParams(location.search).get('s');
-    if(!raw) return;
-    const b64 = raw.replace(/-/g,'+').replace(/_/g,'/');
-    const d = JSON.parse(decodeURIComponent(escape(atob(b64))));
-    document.getElementById('addr').textContent = d.address || 'BetBoom Club';
-    const on = document.getElementById('online');
-    on.textContent = d.online ? 'ONLINE' : 'OFFLINE';
-    on.className = 'pill' + (d.online ? '' : ' off');
-    document.getElementById('photos').textContent = d.photos ?? 0;
-    document.getElementById('queue').textContent = d.queue ?? 0;
-    document.getElementById('disk').textContent = (d.free_gb ?? 0) + ' ГБ';
-    document.getElementById('hw').textContent = `${d.camera||'авто'} · ${d.printer||'по умолч.'}`;
-    const tb = document.getElementById('tiers'); tb.innerHTML='';
-    const pc = d.promocodes || {};
-    const keys = Object.keys(pc);
-    if(!keys.length) tb.textContent='Пул пуст';
-    keys.forEach(k=>{const s=document.createElement('div');s.className='tier';s.innerHTML=`${k} ₽: <span>${pc[k]}</span>`;tb.appendChild(s);});
-    if(d.logs) document.getElementById('logs').textContent = d.logs;
-    MEMES = d.memes || [];
-    document.getElementById('mcnt').textContent = MEMES.length;
-    renderMemes();
+    const d = await api('/api/state');
+    applyData(d);
   }catch(e){
-    document.getElementById('logs').textContent = 'Ошибка чтения состояния: ' + e.message;
+    document.getElementById('online').textContent='OFFLINE';
+    document.getElementById('online').className='pill off';
+    document.getElementById('logs').textContent='Нет связи с киоском по HTTP ('+(API_BASE||location.origin)+'). Запустите MemMirror.exe или откройте через /admin в Telegram.';
   }
 }
-loadState();
+
+(function init(){
+  const raw = new URLSearchParams(location.search).get('s');
+  if(raw){
+    try{
+      const b64 = raw.replace(/-/g,'+').replace(/_/g,'/');
+      applyData(JSON.parse(decodeURIComponent(escape(atob(b64)))));
+      return;
+    }catch(e){}
+  }
+  refreshFromHttp();
+})();
 </script>
 </body>
 </html>
