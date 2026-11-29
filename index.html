@@ -18,7 +18,7 @@
   .hdr b{color:var(--ac);font-size:17px;letter-spacing:.03em}
   .pill{padding:5px 12px;border-radius:99px;font-size:11px;font-weight:800;background:rgba(34,197,94,.16);color:var(--ok);border:1px solid rgba(34,197,94,.3)}
   .pill.off{background:rgba(239,68,68,.16);color:var(--bad);border-color:rgba(239,68,68,.3)}
-  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;background:var(--card);padding:6px;border-radius:14px;border:1px solid var(--line)}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;background:var(--card);padding:6px;border-radius:14px;border:1px solid var(--line)}
   .tab{border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;background:transparent;color:var(--mut);cursor:pointer;transition:.2s}
   .tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#14110a;box-shadow:0 4px 14px rgba(255,204,0,.28)}
   .page{display:none;animation:fadeUp .25s ease}
@@ -76,7 +76,8 @@
   <div class="tabs">
     <button class="tab on" onclick="tab(0,this)">📊 Мониторинг</button>
     <button class="tab" onclick="tab(1,this)">🎭 Мемы (<span id="mcnt">0</span>)</button>
-    <button class="tab" onclick="tab(2,this)">🖥 Доступ к ПК</button>
+    <button class="tab" onclick="tab(2,this)">⚙ Настройки</button>
+    <button class="tab" onclick="tab(3,this)">🖥 Доступ ПК</button>
   </div>
 
   <!-- СТРАНИЦА 1: МОНИТОРИНГ И БЭКАП -->
@@ -133,8 +134,74 @@
     <div class="mgrid" id="mlist"></div>
   </div>
 
-  <!-- СТРАНИЦА 3: УДАЛЁННЫЙ ДОСТУП К ПК И РЕЗЕРВНЫЙ КАНАЛ -->
+  <!-- СТРАНИЦА 3: ВСЕ НАСТРОЙКИ КИОСКА -->
   <div class="page" id="p2">
+    <div class="mgrid" style="margin-bottom:12px">
+      <div class="card">
+        <div class="lbl" style="color:var(--ac)">Основные и оборудование</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <label><span class="lbl">Адрес клуба (на фото)</span><input id="st_club_address" placeholder="BetBoom Club"></label>
+          <label><span class="lbl">Камера (индекс или пусто = авто)</span><input id="st_camera" placeholder="авто"></label>
+          <label><span class="lbl">Принтер (пусто = по умолчанию)</span><input id="st_printer" placeholder="по умолчанию"></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label><span class="lbl">Хранить дней</span><input id="st_keep_days" type="number" min="1"></label>
+            <label><span class="lbl">Копий на снимок</span><input id="st_max_copies" type="number" min="1"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="lbl" style="color:var(--ac)">Оформление и фон</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label><span class="lbl">Цвет акцента</span>
+              <select id="st_theme">
+                <option value="gold">Жёлтый (BetBoom)</option><option value="purple">Фиолетовый</option>
+                <option value="orange">Оранжевый</option><option value="gray">Серая</option><option value="white">Белая</option>
+              </select>
+            </label>
+            <label><span class="lbl">Тема окна</span>
+              <select id="st_appearance">
+                <option value="studio">Studio (Dark)</option><option value="dark">Dark</option><option value="light">Light</option>
+              </select>
+            </label>
+          </div>
+          <label><span class="lbl">Фон по умолчанию</span>
+            <select id="st_bg_image">
+              <option value="__meme__">Фон мема + BetBoom</option>
+              <option value="__studio__">Студийный пресс-вол</option>
+            </select>
+          </label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="st_bg_enabled" style="width:auto"> Фон вкл. сразу</label>
+            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="st_betboom_footer" style="width:auto"> Рамка BetBoom</label>
+            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="st_show_gear" style="width:auto"> Кнопка ⚙</label>
+            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="st_kiosk_mode" style="width:auto"> Режим киоска</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="lbl" style="color:var(--ac)">Telegram, Призы и Сеть</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <label><span class="lbl">Номиналы фрибетов (через запятую)</span><input id="st_freebet_tiers" placeholder="100, 200, 300, 500, 1000, 1500, 2000, 3000, 5000"></label>
+          <label><span class="lbl">URL манифеста мемов</span><input id="st_memes_manifest_url" placeholder="https://..."></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label><span class="lbl">Чат архива (ID)</span><input id="st_archive_chat"></label>
+            <label><span class="lbl">Чат заказчика (ID)</span><input id="st_client_preview_chat"></label>
+          </div>
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
+            <label><span class="lbl">URL Mini App (HTTPS)</span><input id="st_miniapp_url"></label>
+            <label><span class="lbl">HTTP-порт (0/8787)</span><input id="st_admin_port" type="number" min="0"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="prim" style="width:100%" onclick="saveSettings()">💾 Сохранить все настройки киоска</button>
+  </div>
+
+  <!-- СТРАНИЦА 4: УДАЛЁННЫЙ ДОСТУП К ПК И РЕЗЕРВНЫЙ КАНАЛ -->
+  <div class="page" id="p3">
     <div class="mgrid">
       <div class="card">
         <div class="lbl" style="color:var(--ac)">1. Графический рабочий стол (через браузер)</div>
@@ -293,6 +360,44 @@ function applyData(d){
   MEMES = d.memes || [];
   document.getElementById('mcnt').textContent = MEMES.length;
   renderMemes();
+  const st = d.settings || {};
+  ['club_address','camera','printer','keep_days','max_copies','theme','appearance','bg_image','memes_manifest_url','archive_chat','client_preview_chat','miniapp_url','admin_port'].forEach(k=>{
+    const el = document.getElementById('st_'+k);
+    if(el && st[k] !== undefined) el.value = st[k];
+  });
+  if(Array.isArray(st.freebet_tiers)) document.getElementById('st_freebet_tiers').value = st.freebet_tiers.join(', ');
+  ['bg_enabled','betboom_footer','show_gear','kiosk_mode'].forEach(k=>{
+    const el = document.getElementById('st_'+k);
+    if(el) el.checked = !!st[k];
+  });
+}
+
+async function saveSettings(){
+  const tiers = (document.getElementById('st_freebet_tiers').value||'').split(',').map(x=>parseInt(x.trim(),10)).filter(x=>x>0);
+  const settings = {
+    club_address: document.getElementById('st_club_address').value.trim(),
+    camera: document.getElementById('st_camera').value.trim(),
+    printer: document.getElementById('st_printer').value.trim(),
+    keep_days: Math.max(1, parseInt(document.getElementById('st_keep_days').value,10)||7),
+    max_copies: Math.max(1, parseInt(document.getElementById('st_max_copies').value,10)||2),
+    theme: document.getElementById('st_theme').value,
+    appearance: document.getElementById('st_appearance').value,
+    bg_image: document.getElementById('st_bg_image').value,
+    bg_enabled: document.getElementById('st_bg_enabled').checked,
+    betboom_footer: document.getElementById('st_betboom_footer').checked,
+    show_gear: document.getElementById('st_show_gear').checked,
+    kiosk_mode: document.getElementById('st_kiosk_mode').checked,
+    freebet_tiers: tiers.length ? tiers : [100,200,300,500,1000,1500,2000,3000,5000],
+    memes_manifest_url: document.getElementById('st_memes_manifest_url').value.trim(),
+    archive_chat: document.getElementById('st_archive_chat').value.trim(),
+    client_preview_chat: document.getElementById('st_client_preview_chat').value.trim(),
+    miniapp_url: document.getElementById('st_miniapp_url').value.trim(),
+    admin_port: Math.max(0, parseInt(document.getElementById('st_admin_port').value,10)||0),
+  };
+  if(inTg) return sendTg({action:'save_settings', settings});
+  const res = await api('/api/settings', {settings});
+  alert(res.ok ? 'Все настройки сохранены!' : ('Ошибка: ' + (res.error||'')));
+  refreshFromHttp();
 }
 
 async function refreshFromHttp(){
